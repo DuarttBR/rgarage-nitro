@@ -3,7 +3,7 @@
 Nitrous system for FiveM with engine heat, purge, a physical bottle mounted inside
 the car, and a fully movable HUD.
 
-**[▶ Buy on Tebex](TEBEX_LINK_HERE)** · **[📺 Video preview](VIDEO_LINK_HERE)**
+**[▶ Buy on Tebex](https://ryugarage.tebex.io/package/7618767)** · **[💬 Discord](https://discord.gg/WutjUKnpsa)**
 
 > This repository holds the **documentation only**. The resource itself is delivered
 > through Tebex.
