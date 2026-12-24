@@ -20,6 +20,14 @@ ensure ox_lib
 ensure rgarage_nitro
 ```
 
+O servidor também precisa do **OneSync** ligado e da **build 1604 do GTA ou mais nova**:
+
+```cfg
+set sv_enforceGameBuild 1604
+```
+
+Se a sua build já é mais nova, deixe como está.
+
 ## 2. Banco de dados
 
 Rode o `rgarage_nitro.sql` uma vez. Ele cria duas tabelas:

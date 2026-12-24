@@ -98,6 +98,8 @@ repositioned independently:
 - [`ox_lib`](https://github.com/overextended/ox_lib)
 - [`oxmysql`](https://github.com/overextended/oxmysql)
 - **MySQL 5.7+** or **MariaDB 10.2+**
+- **OneSync** enabled on the server
+- **GTA game build 1604 or newer** (`sv_enforceGameBuild`)
 - Your framework, if any
 
 ## Frameworks
