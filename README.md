@@ -3,7 +3,7 @@
 Nitrous system for FiveM with engine heat, purge, a physical bottle mounted inside
 the car, and a fully movable HUD.
 
-**[▶ Buy on Tebex](https://ryugarage.tebex.io/package/7618767)** · **[💬 Discord](https://discord.gg/WutjUKnpsa)**
+**[▶ Buy on Tebex](https://ryugarage.tebex.io/package/7618767)** · **[💬 Discord](https://discord.gg/WutjUKnpsa)** · **[🌐 Website](https://ryugarage.com)**
 
 > This repository holds the **documentation only**. The resource itself is delivered
 > through Tebex.
@@ -11,7 +11,7 @@ the car, and a fully movable HUD.
 ---
 
 <p align="center">
-  <img src="images/panel.png" alt="Nitro panel" width="860">
+  <img src="images/cover.jpg" alt="Nitro System" width="900">
 </p>
 
 ## What it does
@@ -31,8 +31,11 @@ nitro — so the purge button is a real decision instead of a cosmetic effect.
 - **Single (200) and double (400) kits**, as two separate inventory items
 - **5 pressure levels**, switched while driving — more power for more consumption and
   more heat
-- **Refill**: using a kit on a car that already has nitro tops it up, and a double kit
-  upgrades a single installation
+- **Refill**: the kit stays on the car when the tank runs out, and the same item fills it
+  again. A double item on a single kit adds the second bottle
+- **Pressure comes back**: after a burst the tank recharges by itself, 3 full recharges per
+  bottle by default. The number is in `Config.Cycle`, and it can be turned off
+- **Remove** the kit from the panel
 - **Light trail** and screen effects while firing
 
 ### Engine heat
@@ -42,6 +45,13 @@ nitro — so the purge button is a real decision instead of a cosmetic effect.
 - Cools down on its own while idle
 - **Purge cooling**: venting nitrous drops the temperature much faster than idling and
   spends nitro doing it
+
+### Install
+- **Guided install on the car**: place the bottle, bolt it in, connect the hoses at the
+  front, then pick the flame colour, the purge colour and the HUD. The item is only taken
+  at the end
+- **`/nitro`**: from the driver seat, pick SINGLE or DUAL, step out and install with no item.
+  You set who may use it. Works with keyboard, mouse and controller
 
 ### The bottle
 
@@ -59,10 +69,11 @@ nitro — so the purge button is a real decision instead of a cosmetic effect.
 
 - **Tablet-style panel** (`/nitroedit`) for flame colour and size, purge size, pressure
   and the HUD layout
-- **10 pressure gauge styles** and **10 thermometer styles**
-- Every HUD piece is **dragged, scaled and saved per player** — gauge, thermometer and
-  bottle independently
-- **30 flame colours**, 5 flame sizes, 4 purge sizes
+- **7 HUD styles** in a live gallery, each one showing tank, pressure and heat together
+- The HUD is **dragged, scaled from 50% to 150%, or hidden**, saved per player
+- **30 flame colours**, 5 flame sizes, 4 purge sizes and the **purge colour**
+- **Flame editor** for cars with no exhaust bones or with a modified exhaust. With
+  `rgarage_2step` on the server both scripts share the same flames
 - The colour particles ship inside the resource, so the colours work on their own with
   no other Ryu Garage script installed
 - **10 languages**: EN, PT-BR, ES, FR, DE, IT, RU, ZH, JA, KO
@@ -80,17 +91,20 @@ nitro — so the purge button is a real decision instead of a cosmetic effect.
 
 ## Screenshots
 
-The colour grid, with 30 flame colours:
+The panel and the 7 HUD styles:
 
 <p align="center">
-  <img src="images/colors.png" alt="Flame colour grid" width="860">
+  <img src="images/screens.jpg" alt="Nitro panel and HUD styles" width="900">
 </p>
 
-The HUD tab, where the gauge, the thermometer and the bottle are restyled, resized and
-repositioned independently:
+<p align="center">
+  <img src="images/panel.jpg" alt="Nitro panel" width="760">
+</p>
+
+`/nitro`, to install with no item:
 
 <p align="center">
-  <img src="images/hud.png" alt="Nitro HUD tab" width="860">
+  <img src="images/kit-menu.jpg" alt="Nitro kit menu" width="760">
 </p>
 
 ## Requirements
@@ -123,10 +137,11 @@ exports['rgarage_nitro']:Install('nitrosingle', vehNet, plate)   -- or 'nitroduo
 Read the state for your own HUD:
 
 ```lua
-exports['rgarage_nitro']:HasNitro()        -- true/false
+exports['rgarage_nitro']:HasNitro()        -- kit installed (true even with an empty tank)
 exports['rgarage_nitro']:IsNitroActive()   -- firing right now
 exports['rgarage_nitro']:GetNitroLevel()   -- 0-400
 exports['rgarage_nitro']:GetNitroType()    -- "single" | "double"
+exports['rgarage_nitro']:GetNitroRecharges() -- recharges left, -1 = unlimited
 ```
 
 ## What is open
